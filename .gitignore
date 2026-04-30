@@ -1,0 +1,13 @@
+.idea
+*.iml
+/**/apollo/
+/**/target/
+*.log
+*.gz
+*.tmp
+.trae
+
+# misc
+.DS_Store
+*.pem
+update.bat

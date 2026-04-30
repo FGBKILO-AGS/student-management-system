@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zby.demo.dao.TeacherDao">
+    <insert id="addTeacher">
+        INSERT INTO teacher(TeacherID, Password, TeacherName, Sex, WorkDate, Telephone, Email, Address, TeacherTitle)
+        VALUES (#{teacher.teacherId}, #{teacher.password}, #{teacher.teacherName}, #{teacher.sex}, #{teacher.workDate},
+                #{teacher.telephone}, #{teacher.email}, #{teacher.address}, #{teacher.teacherTitle})
+    </insert>
+
+    <insert id="addTeachCourse">
+        UPDATE course SET TeacherID = #{TeacherID} WHERE CourseID = #{CourseID}
+    </insert>
+
+    <delete id="deleteTeachCourseByID">
+        UPDATE course SET TeacherID = NULL WHERE TeacherID = #{TeacherID}
+    </delete>
+
+    <delete id="deleteTeacher">
+        DELETE
+        FROM teacher
+        WHERE TeacherID = #{TeacherID}
+    </delete>
+
+    <update id="updateTeacherInfo">
+        UPDATE teacher
+        SET TeacherName=#{teacher.teacherName},
+            Sex=#{teacher.sex},
+            WorkDate=#{teacher.workDate},
+            Telephone=#{teacher.telephone},
+            Email=#{teacher.email},
+            Address=#{teacher.address},
+            TeacherTitle=#{teacher.teacherTitle}
+        WHERE TeacherID = #{teacher.teacherId}
+    </update>
+
+    <update id="updateTeacherTeachCourse">
+        UPDATE course SET TeacherID = #{TeacherID} WHERE CourseID = #{CourseID}
+    </update>
+
+    <update id="updateTeacherPassword">
+        UPDATE teacher
+        SET Password=#{Password}
+        WHERE TeacherID = #{TeacherID}
+    </update>
+
+    <select id="queryAllTeacher" resultType="Teacher">
+        SELECT *
+        FROM teacher
+    </select>
+
+    <select id="queryTeacherByID" resultType="Teacher">
+        SELECT *
+        FROM teacher
+        WHERE TeacherID = #{teacherId}
+    </select>
+
+    <select id="queryTeachCourseByID" resultType="Course">
+        SELECT *
+        FROM course
+        WHERE TeacherID = #{teacherId}
+    </select>
+</mapper>

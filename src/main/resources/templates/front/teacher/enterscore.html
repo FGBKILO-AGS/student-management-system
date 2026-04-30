@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩录入</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>body { background-color: #f8f9fa; }</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/index.html}"><i class="fas fa-home mr-2"></i>返回主页</a>
+            <a class="navbar-brand ml-3" href="#"><i class="fas fa-graduation-cap mr-2"></i>学生信息管理系统</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><span class="navbar-text text-white mr-3">欢迎, <span th:text="${session.name}">教师</span></span></li>
+                    <li class="nav-item"><a class="nav-link text-white px-2" th:href="@{/logout}" title="退出登录"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group shadow-sm sticky-top">
+                    <a th:href="@{/front/teacher}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-home mr-2"></i>首页
+                    </a>
+                    <a th:href="@{/front/teacher/courseinfo}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-book mr-2"></i>课程信息
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action active bg-primary text-white">
+                        <i class="fas fa-edit mr-2"></i>成绩录入
+                    </a>
+                    <a th:href="@{/front/teacher/info}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user mr-2"></i>个人信息
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div th:if="${msg != null}" class="alert alert-warning" th:text="${msg}"></div>
+
+                <div th:if="${course != null}">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="fas fa-book-open mr-2"></i>课程：<span th:text="${course.courseName}"></span></h5>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <form th:action="@{/front/teacher/enterscore}" method="post">
+                                <input type="hidden" name="courseId" th:value="${course.courseId}">
+                                <table class="table table-striped table-hover">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>学号</th>
+                                            <th>姓名</th>
+                                            <th>平时成绩</th>
+                                            <th>期末成绩</th>
+                                            <th>总评</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="student, iter : ${students}">
+                                            <td>
+                                                <span th:text="${student.studentId}"></span>
+                                                <input type="hidden" name="studentIds" th:value="${student.studentId}">
+                                            </td>
+                                            <td th:text="${student.studentName}"></td>
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm" style="width:100px;" name="score1s"
+                                                       th:value="${score1s != null and iter.index < score1s.size() and score1s[iter.index] != null} ? ${score1s[iter.index]} : ''">
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm" style="width:100px;" name="score2s"
+                                                       th:value="${score2s != null and iter.index < score2s.size() and score2s[iter.index] != null} ? ${score2s[iter.index]} : ''">
+                                            </td>
+                                            <td>-</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="text-right mt-3">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-2"></i>保存成绩</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

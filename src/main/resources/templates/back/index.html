@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生信息管理系统 - 管理员后台</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/back_index.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .wrapper { min-height: 100vh; }
+        .list-group { border-radius: 5px; overflow: hidden; }
+        .card { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" th:href="@{/index.html}"><i class="fas fa-home mr-2"></i>返回主页</a>
+                <a class="navbar-brand ml-3" href="#"><i class="fas fa-graduation-cap mr-2"></i>学生信息管理系统</a>
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <span class="navbar-text text-white mr-3">欢迎, <span th:text="${session.LoginUser}">Admin</span></span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white px-2" th:href="@{/logout}" title="退出登录"><i class="fas fa-sign-out-alt"></i> 退出</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid mt-4">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="list-group shadow-sm">
+                        <a href="#" class="list-group-item list-group-item-action active bg-primary text-white">
+                            <i class="fas fa-home mr-2"></i>后台首页
+                        </a>
+                        <a th:href="@{/back/student/list}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user-graduate mr-2"></i>学生管理
+                        </a>
+                        <a th:href="@{/back/student/selectcourse}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-book-reader mr-2"></i>选课管理
+                        </a>
+                        <a th:href="@{/back/course/list}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-book mr-2"></i>课程管理
+                        </a>
+                        <a th:href="@{/back/teacher/list}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-chalkboard-teacher mr-2"></i>教师管理
+                        </a>
+                        <a th:href="@{/back/class/list}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-users mr-2"></i>班级管理
+                        </a>
+                        <a th:href="@{/back/notice}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-bullhorn mr-2"></i>公告管理
+                        </a>
+                        <a th:href="@{/back/help/course}" class="list-group-item list-group-item-action">
+                            <i class="fas fa-question-circle mr-2"></i>帮助文档
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-tachometer-alt mr-2"></i>管理员后台</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">欢迎使用学生信息管理系统</h5>
+                            <p class="card-text">您可以通过左侧菜单管理学生、课程、教师和班级信息。</p>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="card text-center p-3">
+                                        <h3><i class="fas fa-user-graduate text-primary"></i></h3>
+                                        <small>学生管理</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card text-center p-3">
+                                        <h3><i class="fas fa-book text-success"></i></h3>
+                                        <small>课程管理</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card text-center p-3">
+                                        <h3><i class="fas fa-chalkboard-teacher text-warning"></i></h3>
+                                        <small>教师管理</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card text-center p-3">
+                                        <h3><i class="fas fa-users text-info"></i></h3>
+                                        <small>班级管理</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

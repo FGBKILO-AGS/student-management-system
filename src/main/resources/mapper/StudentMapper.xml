@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zby.demo.dao.StudentDao">
+    <insert id="addStudent">
+        INSERT INTO student(StudentID, Password, StudentName, StudentClassID, Sex, Birthday, Telephone, Email, Address)
+        VALUES (#{student.studentId}, #{student.password}, #{student.studentName}, #{student.studentClassId},
+                #{student.sex}, #{student.birthday}, #{student.telephone}, #{student.email}, #{student.address})
+    </insert>
+
+    <insert id="setSelectCourse">
+        INSERT INTO selectcourse(selectcoursestudentid, selectcourseid)
+        VALUES (#{StudentID}, #{CourseID})
+    </insert>
+
+    <delete id="deleteSelectCourse">
+        DELETE
+        FROM selectcourse
+        where SelectCourseStudentID = #{StudentID}
+          and SelectCourseID = #{CourseID}
+    </delete>
+
+    <delete id="deleteStudent">
+        DELETE
+        FROM student
+        WHERE StudentID = #{StudentID}
+    </delete>
+
+    <delete id="deleteStudents">
+        DELETE FROM student WHERE StudentID IN
+        <foreach collection="studentIDs" item="studentID" index="index" open="(" close=")" separator=",">
+            #{studentID}
+        </foreach>
+    </delete>
+
+    <update id="updateStudentInfo">
+        UPDATE student
+        SET StudentName=#{student.studentName},
+            StudentClassID=#{student.studentClassId},
+            Sex=#{student.sex},
+            Birthday=#{student.birthday},
+            Telephone=#{student.telephone},
+            Email=#{student.email},
+            Address=#{student.address}
+        WHERE StudentID = #{student.studentId}
+    </update>
+
+    <update id="updateStudentPassword">
+        UPDATE student
+        SET Password=#{Password}
+        WHERE StudentID = #{StudentID}
+    </update>
+
+    <select id="queryStudentByUsername" resultType="Student">
+        SELECT *
+        FROM student
+        WHERE StudentID = #{StudentID}
+    </select>
+
+    <select id="queryAllStudent" resultType="Student">
+        SELECT *
+        FROM student
+        ORDER BY StudentID desc
+    </select>
+
+    <select id="querySelectCourseByStudentID" resultType="Course">
+        SELECT *
+        FROM selectcourse,
+             course
+        WHERE SelectCourseStudentID = #{StudentID}
+          AND SelectCourseID = course.CourseID
+    </select>
+
+    <resultMap id="selectCourses" type="StudentSelectCourses">
+        <association property="student" column="SelectCourseStudentID"
+                     select="com.zby.demo.dao.StudentDao.queryStudentByUsername"></association>
+        <collection property="studentSelectCourses" column="SelectCourseStudentID" ofType="StudentCourseInfo"
+                    select="com.zby.demo.dao.StudentDao.queryStudentCourseInfosByID"></collection>
+    </resultMap>
+
+    <select id="selectcourses" resultMap="selectCourses">
+        SELECT DISTINCT SelectCourseStudentID
+        FROM selectcourse
+    </select>
+
+    <select id="queryStudentCourseInfosByID" resultType="StudentCourseInfo">
+        SELECT s.StudentId AS studentId,
+               s.StudentName AS studentName,
+               c.CourseID AS courseId,
+               c.CourseName AS courseName,
+               sc.score1,
+               sc.score2,
+               (sc.score1 * 0.3 + sc.score2 * 0.7) AS sumScore
+        FROM selectcourse sc
+        INNER JOIN student s ON sc.SelectCourseStudentID = s.StudentID
+        INNER JOIN course c ON sc.SelectCourseID = c.CourseID
+        WHERE sc.SelectCourseStudentID = #{StudentID}
+        ORDER BY c.CourseName
+    </select>
+</mapper>

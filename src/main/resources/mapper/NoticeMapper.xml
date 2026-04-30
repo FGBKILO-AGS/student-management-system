@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zby.demo.dao.NoticeDao">
+    <resultMap id="NoticeResultMap" type="Notice">
+        <id property="noticeId" column="NoticeID"/>
+        <result property="noticeTitle" column="NoticeTitle"/>
+        <result property="noticeContent" column="NoticeContent"/>
+        <result property="noticeTime" column="NoticeTime"/>
+    </resultMap>
+
+    <insert id="addNotice">
+        INSERT INTO notice(NoticeTitle, NoticeContent, NoticeTime)
+        VALUES (#{notice.noticeTitle}, #{notice.noticeContent}, NOW())
+    </insert>
+
+    <delete id="deleteNotice">
+        DELETE
+        FROM notice
+        WHERE NoticeID = #{noticeId}
+    </delete>
+
+    <update id="updateNotice">
+        UPDATE notice
+        SET NoticeTitle=#{notice.noticeTitle},
+            NoticeContent=#{notice.noticeContent}
+        WHERE NoticeID = #{notice.noticeId}
+    </update>
+
+    <select id="queryAllNotice" resultMap="NoticeResultMap">
+        SELECT *
+        from notice
+        order by NoticeID desc
+    </select>
+</mapper>

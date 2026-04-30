@@ -1,0 +1,109 @@
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生管理</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/back}"><i class="fas fa-arrow-left mr-2"></i>返回后台</a>
+            <span class="navbar-text text-white mx-auto">学生管理</span>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <span class="navbar-text text-white mr-3">欢迎, <span th:text="${session.LoginUser}">Admin</span></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white px-2" th:href="@{/logout}" title="退出登录"><i class="fas fa-sign-out-alt"></i> 退出登录</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h3><i class="fas fa-user-graduate mr-2"></i>学生管理</h3>
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>学生列表</span>
+                <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#addModal">
+                    <i class="fas fa-plus"></i> 添加学生
+                </button>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="thead-light">
+                        <tr><th>学号</th><th>姓名</th><th>性别</th><th>班级</th><th>操作</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="student : ${students}">
+                            <td th:text="${student.studentId}">S001</td>
+                            <td th:text="${student.studentName}">张三</td>
+                            <td th:text="${student.sex}">男</td>
+                            <td th:text="${student.studentClassId}">班级1</td>
+                            <td>
+                                <button type="button" class="btn btn-success btn-sm" data-toggle="modal" th:data-target="'#' + ${student.studentId} + 'editModal'"><i class="fas fa-edit mr-1"></i>修改</button>
+                                <a th:href="@{/back/student/{studentId}(studentId=${student.studentId})}" class="btn btn-warning btn-sm" title="重置密码"><i class="fas fa-key mr-1"></i>重置密码</a>
+                                <a th:href="@{/back/student/delete/{studentId}(studentId=${student.studentId})}" class="btn btn-danger btn-sm" onclick="return confirm('确定删除该学生?')"><i class="fas fa-trash mr-1"></i>删除</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(students)}"><td colspan="5" class="text-center text-muted">暂无学生数据</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-user-plus mr-2"></i>添加学生</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <form th:action="@{/back/student/add}" method="post">
+                    <div class="modal-body">
+                        <div class="form-group"><label>学号</label><input type="text" class="form-control" name="studentId" required placeholder="请输入学号"></div>
+                        <div class="form-group"><label>姓名</label><input type="text" class="form-control" name="studentName" required placeholder="请输入姓名"></div>
+                        <div class="form-group"><label>性别</label><select class="form-control" name="sex"><option value="男">男</option><option value="女">女</option></select></div>
+                        <div class="form-group"><label>班级</label><select class="form-control" name="studentClassId"><option th:each="cls : ${classes}" th:value="${cls.classId}" th:text="${cls.className}">选择班级</option></select></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-save mr-1"></i> 添加</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div th:each="student : ${students}" class="modal fade" th:id="${student.studentId} + 'editModal'" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-edit mr-2"></i>修改学生信息</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <form th:action="@{/back/student/info}" method="post">
+                    <div class="modal-body">
+                        <div class="form-group"><label>学号（不可修改）</label><input type="text" class="form-control" name="studentId" th:value="${student.studentId}" readonly></div>
+                        <div class="form-group"><label>姓名</label><input type="text" class="form-control" name="studentName" th:value="${student.studentName}" required></div>
+                        <div class="form-group"><label>性别</label><select class="form-control" name="sex"><option value="男" th:selected="${student.sex == '男'}">男</option><option value="女" th:selected="${student.sex == '女'}">女</option></select></div>
+                        <div class="form-group"><label>班级</label><select class="form-control" name="studentClassId"><option th:each="cls : ${classes}" th:value="${cls.classId}" th:text="${cls.className}" th:selected="${student.studentClassId == cls.classId}">选择班级</option></select></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save mr-1"></i> 保存修改</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

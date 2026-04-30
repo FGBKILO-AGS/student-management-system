@@ -1,0 +1,33 @@
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帮助文档 - 导入课程</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" th:href="@{/back}"><i class="fas fa-arrow-left mr-2"></i>返回后台</a>
+            <span class="navbar-text text-white mx-auto">帮助文档 - 课程导入</span>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><span class="navbar-text text-white mr-3">欢迎, <span th:text="${session.LoginUser}">Admin</span></span></li>
+                    <li class="nav-item"><a class="nav-link text-white px-2" th:href="@{/logout}" title="退出登录"><i class="fas fa-sign-out-alt"></i> 退出登录</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h3><i class="fas fa-question-circle mr-2"></i>帮助文档 - 导入课程</h3>
+        <div class="card"><div class="card-body">
+            <h5><i class="fas fa-book mr-2"></i>课程导入说明</h5>
+            <ol class="mt-3"><li>进入课程管理页面</li><li>点击右上角"添加课程"按钮</li><li>填写课程ID（唯一标识）</li><li>填写课程名称</li><li>输入授课教师工号</li><li>设置课程开始时间和结束时间</li><li>点击"添加"按钮完成导入</li></ol>
+            <hr><div class="alert alert-info"><i class="fas fa-info-circle mr-2"></i>提示：课程ID不能重复，请确保输入正确的教师工号</div>
+        </div></div>
+    </div>
+    <script th:src="@{/js/jquery.min.js}"></script><script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

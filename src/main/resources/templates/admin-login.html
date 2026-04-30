@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>管理员登录 - 学生信息管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .admin-container {
+            max-width: 450px;
+            width: 90%;
+        }
+        .back-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: none;
+            color: white;
+            transform: translateX(-5px);
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .card-header-admin {
+            background: linear-gradient(135deg, #c31432 0%, #240b36 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+        .admin-icon {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        .login-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+        .login-subtitle {
+            font-size: 14px;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+        .card-body-admin {
+            padding: 40px 35px;
+        }
+        .form-group-custom {
+            margin-bottom: 25px;
+        }
+        .form-label-custom {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control-custom {
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        .form-control-custom:focus {
+            border-color: #eb3349;
+            box-shadow: 0 0 0 3px rgba(235,51,73,0.1);
+        }
+        .input-group-text-custom {
+            background: #f8f9fa;
+            border: 2px solid #e1e5e9;
+            border-right: none;
+            color: #666;
+            border-radius: 10px 0 0 10px;
+        }
+        .btn-admin-login {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            color: white;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .btn-admin-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(235,51,73,0.4);
+            background: linear-gradient(135deg, #d92b3f 0%, #e04f39 100%);
+        }
+        .alert-custom {
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .security-notice {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #856404;
+        }
+        .security-notice i {
+            margin-right: 8px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .card-body-admin { padding: 30px 25px; }
+            .admin-icon { font-size: 55px; }
+            .login-title { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<a class="back-link" th:href="@{/index.html}">
+    <i class="fas fa-arrow-left mr-2"></i>返回首页
+</a>
+
+<div class="admin-container">
+    <div class="login-card">
+        <div class="card-header-admin">
+            <div class="admin-icon">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h1 class="login-title">管理员登录</h1>
+            <p class="login-subtitle">Administrator Login Portal</p>
+        </div>
+
+        <div class="card-body-admin">
+            <div th:if="${msg != null and msg != ''}" class="alert alert-danger alert-dismissible fade show alert-custom" role="alert">
+                <i class="fas fa-exclamation-circle mr-2"></i>[[${msg}]]
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+            </div>
+
+            <form th:action="@{/admin/login}" method="post" id="adminLoginForm">
+                <div class="form-group-custom">
+                    <label class="form-label-custom" for="username">
+                        <i class="fas fa-user mr-1"></i>管理员账号
+                    </label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text input-group-text-custom"><i class="fas fa-user-shield"></i></span>
+                        </div>
+                        <input type="text" class="form-control form-control-custom" id="username"
+                               name="username" placeholder="请输入管理员账号"
+                               th:value="${username}" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" for="password">
+                        <i class="fas fa-lock mr-1"></i>登录密码
+                    </label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text input-group-text-custom"><i class="fas fa-key"></i></span>
+                        </div>
+                        <input type="password" class="form-control form-control-custom" id="password"
+                               name="password" placeholder="请输入管理员密码"
+                               th:value="${password}" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-admin-login" onclick="return validateForm()">
+                    <i class="fas fa-sign-in-alt mr-2"></i>安全登录
+                </button>
+            </form>
+
+            <div class="security-notice">
+                <i class="fas fa-info-circle"></i>
+                <strong>安全提示：</strong>
+                <ul style="margin-top: 8px; margin-bottom: 0; padding-left: 20px;">
+                    <li>此页面仅限系统管理员使用</li>
+                    <li>请勿将账号密码透露给他人</li>
+                    <li>建议定期更换密码确保安全</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/jquery.min.js}"></script>
+<script th:src="@{/js/bootstrap.min.js}"></script>
+<script>
+function validateForm() {
+    var username = $('#username').val().trim();
+    var password = $('#password').val().trim();
+
+    if (!username || !password) {
+        alert('请填写完整的账号和密码！');
+        return false;
+    }
+
+    if (confirm('确认以管理员身份登录系统吗？\n\n账号：' + username + '\n\n注意：您将获得完整的管理权限')) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+$(document).ready(function() {
+    $('#username').focus();
+});
+</script>
+</body>
+</html>

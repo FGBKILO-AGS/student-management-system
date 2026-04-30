@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zby.demo.dao.ClassDao">
+    <resultMap id="ClassResultMap" type="Class">
+        <id property="classId" column="ClassID"/>
+        <result property="className" column="ClassName"/>
+        <result property="classStudentNum" column="ClassStudentNum"/>
+    </resultMap>
+
+    <insert id="addClass">
+        INSERT INTO class(ClassID, ClassName, ClassStudentNum)
+        VALUES (#{Class.classId}, #{Class.className}, #{Class.classStudentNum})
+    </insert>
+
+    <delete id="deleteClassStudents">
+        DELETE
+        FROM student
+        WHERE StudentClassID = #{classId}
+    </delete>
+
+    <delete id="deleteClass">
+        DELETE
+        FROM class
+        WHERE ClassID = #{classId}
+    </delete>
+
+    <update id="addStudentToClass">
+        UPDATE class
+        SET ClassStudentNum = ClassStudentNum + 1
+        WHERE ClassID = #{classId}
+    </update>
+
+    <update id="deleteStudentFromClass">
+        UPDATE class
+        SET ClassStudentNum = ClassStudentNum - 1
+        WHERE ClassID = #{classId}
+    </update>
+
+    <select id="queryAllClass" resultMap="ClassResultMap">
+        SELECT *
+        from class
+        order by ClassID
+    </select>
+
+    <select id="queryStudentsInClass" resultType="Student">
+        SELECT *
+        FROM student
+        WHERE StudentClassID = #{classId}
+    </select>
+</mapper>

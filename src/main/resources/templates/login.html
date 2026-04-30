@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" th:href="@{/img/logo.ico}" href="../static/img/logo.ico" type="images/x-ico"/>
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}">
+    <title>登录 - 学生信息管理系统</title>
+    <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}" href="../static/css/login.css">
+    <link href="../static/css/fontawesome/css/fontawesome.min.css" th:href="@{/css/fontawesome.min.css}" rel="stylesheet">
+</head>
+<body>
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="login-title">学生信息管理系统</h3>
+            <p class="login-desc">欢迎登录</p>
+        </div>
+        <div class="login-body">
+            <form th:action="@{/login}" action="#" method="post">
+                <div class="form-group">
+                    <label for="username">账号</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        </div>
+                        <input type="text" class="form-control" id="username"
+                               th:value="${username}" placeholder="学号或工号" name="username">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        </div>
+                        <input type="password" class="form-control password" id="password"
+                               th:value="${password}" placeholder="默认 zut + 账号后6位" name="password">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-login" id="login"
+                        onclick="return check()">
+                    登 录
+                </button>
+                <p class="login-tip" th:text="${msg}" id="tip">请输入您的账号和密码</p>
+            </form>
+        </div>
+        <div class="login-footer">
+            <p class="mb-0">
+                <span class="text-muted">还没有账号？</span>
+                <a th:href="@{/register}" class="register-link">
+                    立即注册
+                </a>
+            </p>
+        </div>
+    </div>
+    <p class="copyright">
+        &copy; 2024 学生信息管理系统
+    </p>
+</div>
+
+<script src="../static/js/login.js" th:src="@{/js/login.js}"></script>
+<script src="../static/js/jquery.min.js" th:src="@{/js/jquery.min.js}"></script>
+<script src="../static/js/popper.min.js" th:src="@{/js/popper.min.js}"></script>
+<script src="../static/js/bootstrap.min.js" th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师首页</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>body { background-color: #f8f9fa; }</style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/index.html}"><i class="fas fa-home mr-2"></i>返回主页</a>
+            <a class="navbar-brand ml-3" href="#"><i class="fas fa-graduation-cap mr-2"></i>学生信息管理系统</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><span class="navbar-text text-white mr-3">欢迎, <span th:text="${session.name}">教师</span></span></li>
+                    <li class="nav-item"><a class="nav-link text-white px-2" th:href="@{/logout}" title="退出登录"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="list-group shadow-sm sticky-top">
+                    <a href="#" class="list-group-item list-group-item-action active bg-primary text-white">
+                        <i class="fas fa-home mr-2"></i>首页
+                    </a>
+                    <a th:href="@{/front/teacher/courseinfo}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-book mr-2"></i>课程信息
+                    </a>
+                    <a th:href="@{/front/teacher/enterscore}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-edit mr-2"></i>成绩录入
+                    </a>
+                    <a th:href="@{/front/teacher/info}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-user mr-2"></i>个人信息
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-bullhorn mr-2"></i>公告通知</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            <div th:each="notice : ${notices}" class="list-group-item">
+                                <h6 class="mb-1"><i class="fas fa-bell mr-1 text-primary"></i><span th:text="${notice.noticeTitle}">公告标题</span></h6>
+                                <p class="mb-1" th:text="${notice.noticeContent}">公告内容</p>
+                                <small class="text-muted"><i class="fas fa-clock mr-1"></i><span th:text="${notice.noticeTime}">2024-01-01</span></small>
+                            </div>
+                            <div th:if="${#lists.isEmpty(notices)}" class="text-center py-3 text-muted">暂无公告通知</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

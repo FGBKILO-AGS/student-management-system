@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>学生信息管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 820px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .brand-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #4a6cf7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand h1 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .card-item {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .card-head {
+            padding: 32px 28px 20px;
+            text-align: center;
+        }
+
+        .card-head .icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .card-head .icon.graduate {
+            background: #11998e;
+        }
+
+        .card-head .icon.shield {
+            background: #eb3349;
+        }
+
+        .card-head h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .card-head .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #fff;
+            margin-top: 6px;
+        }
+
+        .badge.student-badge {
+            background: #11998e;
+        }
+
+        .badge.admin-badge {
+            background: #eb3349;
+        }
+
+        .card-body {
+            padding: 0 28px 16px;
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
+        }
+
+        .card-body ul li {
+            padding: 5px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .card-body ul li i {
+            margin-right: 8px;
+            color: #4a6cf7;
+            font-size: 12px;
+        }
+
+        .card-body .btn {
+            display: block;
+            padding: 11px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            color: #fff;
+            transition: background 0.2s;
+        }
+
+        .btn-student {
+            background: #11998e;
+        }
+
+        .btn-student:hover {
+            background: #0e877d;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .btn-admin {
+            background: #eb3349;
+        }
+
+        .btn-admin:hover {
+            background: #d42d41;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .page-footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        @media (max-width: 640px) {
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .brand h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1>学生信息管理系统</h1>
+        </div>
+
+        <div class="cards">
+            <div class="card-item">
+                <div class="card-head">
+                    <div class="icon graduate">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2>学生 / 教师</h2>
+                    <span class="badge student-badge">选课 · 查成绩 · 看公告</span>
+                </div>
+                <div class="card-body">
+                    <p>选课、退课、查成绩、看公告，老师和学生都用这个入口。</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i>在线选课与退课</li>
+                        <li><i class="fas fa-check"></i>成绩查询</li>
+                        <li><i class="fas fa-check"></i>个人信息管理</li>
+                    </ul>
+                    <a th:href="@{/login}" class="btn btn-student">
+                        <i class="fas fa-sign-in-alt mr-2"></i>去登录
+                    </a>
+                </div>
+            </div>
+
+            <div class="card-item">
+                <div class="card-head">
+                    <div class="icon shield">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h2>管理员</h2>
+                    <span class="badge admin-badge">管理 · 配置 · 维护</span>
+                </div>
+                <div class="card-body">
+                    <p>管理学生、教师、课程和班级数据，发布系统公告。</p>
+                    <ul>
+                        <li><i class="fas fa-check"></i>学生信息管理</li>
+                        <li><i class="fas fa-check"></i>课程与班级管理</li>
+                        <li><i class="fas fa-check"></i>教师信息管理</li>
+                    </ul>
+                    <a th:href="@{/admin/login}" class="btn btn-admin">
+                        <i class="fas fa-lock mr-2"></i>管理员入口
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <p>&copy; 2024 学生信息管理系统</p>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery.min.js}"></script>
+    <script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成绩查看</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/index.html}"><i class="fas fa-home mr-2"></i>返回主页</a>
+            <a class="navbar-brand ml-3" href="#"><i class="fas fa-graduation-cap mr-2"></i>学生信息管理系统</a>
+            <div class="collapse navbar-collapse"><ul class="navbar-nav ml-auto">
+                <li class="nav-item"><span class="navbar-text text-white mr-3">欢迎, <span th:text="${session.name}">学生</span></span></li>
+                <li class="nav-item"><a class="nav-link text-white px-2" th:href="@{/logout}" title="退出登录"><i class="fas fa-sign-out-alt"></i> 退出</a></li>
+            </ul></div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h3><i class="fas fa-chart-bar mr-2"></i>成绩查看</h3>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="thead-light"><tr><th>课程名</th><th>平时成绩</th><th>期末成绩</th><th>总评成绩</th><th>等级</th></tr></thead>
+                    <tbody>
+                        <tr th:each="sc : ${StudentSelectCourses}">
+                            <td th:text="${sc.courseName}">Java程序设计</td>
+                            <td th:text="${sc.score1}">90</td>
+                            <td th:text="${sc.score2}">85</td>
+                            <td><strong th:text="${sc.sumScore}">88</strong></td>
+                            <td>
+                                <span th:if="${sc.sumScore >= 90}" class="badge badge-success">优秀</span>
+                                <span th:if="${sc.sumScore >= 80 and sc.sumScore < 90}" class="badge badge-info">良好</span>
+                                <span th:if="${sc.sumScore >= 70 and sc.sumScore < 80}" class="badge badge-warning">中等</span>
+                                <span th:if="${sc.sumScore >= 60 and sc.sumScore < 70}" class="badge badge-secondary">及格</span>
+                                <span th:if="${sc.sumScore < 60 or sc.sumScore == null}" class="badge badge-danger">不及格</span>
+                            </td>
+                        </tr>
+                        <tr th:if="${StudentSelectCourses == null or StudentSelectCourses.isEmpty()}"><td colspan="5" class="text-center text-muted">暂无成绩数据，请先选课并等待教师录入成绩</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/jquery.min.js}"></script><script th:src="@{/js/bootstrap.min.js}"></script>
+</body>
+</html>

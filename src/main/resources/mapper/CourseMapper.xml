@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zby.demo.dao.CourseDao">
+    <insert id="addCourse">
+        INSERT INTO course(CourseID, CourseType, CourseName, Info, Credits, Time, BeginDate, EndDate)
+        VALUES (#{course.courseId}, #{course.courseType}, #{course.courseName}, #{course.info},
+                #{course.credits}, #{course.time}, #{course.beginDate}, #{course.endDate})
+    </insert>
+
+    <delete id="deleteCourse">
+        DELETE
+        FROM course
+        WHERE CourseID = #{CourseID}
+    </delete>
+
+    <delete id="deleteSelectCourse">
+        DELETE
+        FROM selectcourse
+        WHERE SelectCourseID = #{CourseID}
+    </delete>
+
+    <delete id="deleteSelectCourseById">
+        DELETE
+        FROM selectcourse
+        WHERE SelectCourseStudentID = #{StudentID}
+    </delete>
+
+    <update id="updateCourse">
+        UPDATE course
+        SET CourseType=#{course.courseType},
+            CourseName=#{course.courseName},
+            Info=#{course.info},
+            Credits=#{course.credits},
+            Time=#{course.time},
+            BeginDate=#{course.beginDate},
+            EndDate= #{course.endDate}
+        WHERE CourseID = #{course.courseId}
+    </update>
+
+    <update id="updateStudentScore">
+        UPDATE selectcourse
+        SET score1=#{score1},
+            score2=#{score2}
+        WHERE SelectCourseID = #{courseId}
+          AND SelectCourseStudentID = #{studentId}
+    </update>
+
+    <select id="queryCourseByID" resultType="Course">
+        SELECT *
+        FROM course
+        WHERE CourseID = #{CourseID}
+    </select>
+
+    <select id="queryAllCourse" resultType="Course">
+        SELECT *
+        from course
+    </select>
+
+    <select id="queryCourseStudentsByID" resultType="Student">
+        SELECT *
+        FROM selectcourse,
+             student
+        WHERE SelectCourseID = #{CourseID}
+          AND SelectCourseStudentID = student.StudentID
+    </select>
+
+    <select id="queryCourseStudentScore1s" resultType="java.lang.Double">
+        SELECT score1
+        FROM selectcourse
+        WHERE SelectCourseID = #{CourseID}
+    </select>
+
+    <select id="queryCourseStudentScore2s" resultType="java.lang.Double">
+        SELECT score2
+        FROM selectcourse
+        WHERE SelectCourseID = #{CourseID}
+    </select>
+
+    <resultMap id="SelectCourse" type="SelectCourseStudents">
+        <association property="course" column="SelectCourseID"
+                     select="com.zby.demo.dao.CourseDao.queryCourseByID">
+        </association>
+        <collection property="selectCourseStudents" column="SelectCourseID" ofType="CourseStudentInfo"
+                    select="com.zby.demo.dao.CourseDao.queryCourseStudentInfosByID">
+        </collection>
+    </resultMap>
+
+    <select id="selectCourseStudents" resultMap="SelectCourse">
+        SELECT DISTINCT sc.SelectCourseID
+        FROM selectcourse sc
+    </select>
+
+    <select id="queryCourseStudentInfosByID" resultType="CourseStudentInfo">
+        SELECT s.StudentId AS studentId,
+               s.StudentName AS studentName,
+               s.StudentClassId AS studentClassId,
+               sc.score1,
+               sc.score2,
+               (sc.score1 * 0.3 + sc.score2 * 0.7) AS sumScore
+        FROM selectcourse sc
+        INNER JOIN student s ON sc.SelectCourseStudentID = s.StudentID
+        WHERE sc.SelectCourseID = #{CourseID}
+        ORDER BY s.StudentID
+    </select>
+</mapper>
